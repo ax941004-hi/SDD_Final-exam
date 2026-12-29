@@ -77,8 +77,7 @@ def create_listing(
         price=price,
         db_path=db_path,
     )
-    return f"已刊登 {listing_id} 號：{title}（{category}，{condition}，{price} 元）。"
-
+    return f"已刊登 {listing_id} 號：{title}（{category}，{condition}，{price} 元）。請於 7 天內與買家面交。"
 
 def query_listings(
     selected_category: str = config.FILTER_ALL,
