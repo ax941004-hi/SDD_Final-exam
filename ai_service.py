@@ -24,7 +24,7 @@ def build_system_prompt() -> str:
         f"類別只能從以下選擇，不確定就填「{config.UNKNOWN_VALUE}」：{categories_text}\n"
         f"書況只能從以下選擇，不確定就填「{config.UNKNOWN_VALUE}」：{conditions_text}\n"
         f"書名不確定就填「{config.UNKNOWN_VALUE}」。\n"
-        "價格請填整數（不含元或符號）。\n"
+        "價格請填整數（不含元或符號），描述中沒有寫價格時，價格寫 0。\n"
         "範例：微積分|數學|良好|300"
     )
 
