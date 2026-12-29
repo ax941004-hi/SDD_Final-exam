@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 二手教科書交換平台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>AI 二手教科書交換平台</h1>
+      <p class="subtitle">
+        輸入一句話描述想賣的教科書（例如：「微積分課本八成新，賣 300 元」），系統會自動辨識書名、類別、書況與價格。
+      </p>
+      <p class="note">
+        GitHub Pages 靜態展示版（使用瀏覽器 <code>localStorage</code> 儲存，內建離線模擬解讀器，無需 API Key）
+      </p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="create" role="tab" aria-selected="true">刊登二手書</button>
+      <button class="tab" data-tab="query" role="tab" aria-selected="false">查詢</button>
+      <button class="tab" data-tab="sold" role="tab" aria-selected="false">標記已售出</button>
+    </nav>
+
+    <main>
+      <section id="tab-create" class="panel active" role="tabpanel">
+        <h2>刊登二手書</h2>
+        <label for="description-input">刊登描述（最多 200 字）</label>
+        <textarea
+          id="description-input"
+          rows="4"
+          placeholder="例如：微積分課本八成新，賣 300 元"
+        ></textarea>
+        <div class="meta-row">
+          <span id="char-count">0 / 200</span>
+          <button id="create-btn" class="btn primary">刊登</button>
+        </div>
+        <div id="create-output" class="message" aria-live="polite"></div>
+      </section>
+
+      <section id="tab-query" class="panel" role="tabpanel">
+        <h2>查詢尚未售出的書籍</h2>
+        <div class="filter-row">
+          <div class="field">
+            <label for="category-select">科目類別</label>
+            <select id="category-select"></select>
+          </div>
+          <button id="query-btn" class="btn primary">查詢</button>
+        </div>
+        <div id="query-message" class="message" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table id="query-table">
+            <thead>
+              <tr>
+                <th>編號</th>
+                <th>書名</th>
+                <th>類別</th>
+                <th>書況</th>
+                <th>價格（元）</th>
+                <th>描述</th>
+              </tr>
+            </thead>
+            <tbody id="query-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-sold" class="panel" role="tabpanel">
+        <h2>標記已售出</h2>
+        <div class="filter-row">
+          <div class="field">
+            <label for="sold-id-input">刊登編號</label>
+            <input id="sold-id-input" type="number" step="1" placeholder="請輸入刊登編號，例如 1" />
+          </div>
+          <button id="sold-btn" class="btn danger">標記為已售出</button>
+        </div>
+        <div id="sold-output" class="message" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>AI 二手教科書交換平台 · 自動部署自 GitHub Actions</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
