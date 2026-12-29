@@ -1,4 +1,5 @@
 """介面層：Gradio 網頁畫面，不包含 SQL、呼叫 Groq 或商業規則。"""
+gr.Markdown("> 輸入書籍描述即可快速刊登，並支援依科目查詢與標記已售出。")
 
 import gradio as gr
 
